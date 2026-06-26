@@ -1,0 +1,61 @@
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+library(plotly)
+library(forecast)
+library(corrplot)
+library(fmsb)5d
+library(DT)
+
+ggplot(df,aes())+geom_line()
+---------------------------------------------------------------------------------------------------------------------
+
+scatter_df <- data.frame( Weight = c(50,60,70,80,90),          Height = c(150,160,170,175,180))
+line_df    <- data.frame( Year = c(2018,2019,2020,2021,2022),  Population = c(100,120,140,160,180))
+bubble_df  <- data.frame(X=c(1,2,3,4),                         Y=c(10,20,15,25),                     Size=c(5,10,15,20))
+
+ggplot(scatter_df, aes(x=Weight,y=Height))                + geom_point(size=3)
+ggplot(line_df,    aes(x=Year,y=Population))              + geom_line()+geom_point()
+ggplot(bubble_df,  aes(X,Y,size=Size))                    + geom_point()
+
+---------------------------------------------------------------------------------------------------------------------
+
+
+bar_df <- data.frame(Product = c("A","B","C","A","B","C"),Sales = c(11,22,33,11,22,33),Type=c("X","Y","X","Y","X","Y"))
+
+
+ggplot(df,      aes(product,sales,fill=type))          +geom_bar(stat="identity",position="dodge")
+#bar
+ggplot(bar_df,   aes(Product,Sales,fill=Product))       +geom_bar(stat="identity")
+#stacked
+ggplot(bar_df,   aes(Product,Sales,fill=Type))         +geom_bar(stat="identity")
+#grouped
+ggplot(bar_df,   aes(Product,Sales,fill=Type))         +geom_bar(stat="identity",position="dodge")
+
+---------------------------------------------------------------------------------------------------------------------
+violin_df <- data.frame(Group=c("A","A","A","B","B","B"),  Score=c(80,85,90,70,75,88))
+box_df    <- data.frame(Class=c("A","A","A","B","B","B"),  Score=c(85,90,88,78,82,80))
+
+ggplot(box_df,     aes(Class,Score,fill=Class))           +geom_boxplot()
+ggplot(violin_df,  aes(Group,Score,fill=Group))           +geom_violin()
+
+---------------------------------------------------------------------------------------------------------------------
+hist_df <- data.frame(Age = c(20,22,23,24,25,26,27,28,29,30,31,32,35,38,40,42,45,50))
+density_df <- data.frame(Weight=c(50,55,60,65,70,75,80,85,90))
+
+ggplot(hist_df,    aes(Age))    + geom_histogram(binwidth=5)
+ggplot(density_df, aes(Weight)) + geom_density()
+
+---------------------------------------------------------------------------------------------------------------------
+     0\-\909
+
+
+pie_df <- data.frame(Company=c("A","B","C","D"),MarketShare=c(40,30,20,10))
+ggplot(pie_df,     aes(x="",y=MarketShare,fill=Company))  +geom_bar(stat="identity",width=1) +coord_polar("y") +theme_void()
+
+---------------------------------------------------------------------------------------------------------------------
+# 18. NAME-AGE TABLE
+
+
+people <- data.frame(Name=c("John","Alice","David"),Age=c(25,30,22))
+print(people)
